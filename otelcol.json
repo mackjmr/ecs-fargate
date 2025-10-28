@@ -1,0 +1,42 @@
+{
+    "family": "mack-otelcol",
+    "containerDefinitions": [
+         {
+            "cpu": 0,
+            "environment": [],
+            "essential": true,
+            "image": "376334461865.dkr.ecr.us-east-1.amazonaws.com/mack:my-otelcol-contrib",
+            "mountPoints": [],
+            "name": "otel-collector",
+            "portMappings": [],
+            "systemControls": [],
+            "volumesFrom": []
+        },
+        {
+            "cpu": 0,
+            "environment": [
+                {
+                    "name": "OTEL_RESOURCE_ATTRIBUTES",
+                    "value": "service.name=mack-otelcol-ecs,deployment.environment=otelcol"
+                }
+            ],
+            "essential": true,
+            "image": "376334461865.dkr.ecr.us-east-1.amazonaws.com/mack:ecs-app",
+            "mountPoints": [],
+            "name": "mack-app",
+            "portMappings": [],
+            "systemControls": [],
+            "volumesFrom": []
+        }
+    ],
+    "executionRoleArn": "arn:aws:iam::376334461865:role/ecsTaskExecutionRole",
+    "networkMode": "awsvpc",
+    "volumes": [],
+    "placementConstraints": [],
+    "requiresCompatibilities": [
+        "FARGATE"
+    ],
+    "cpu": "256",
+    "memory": "512",
+    "tags": []
+}
